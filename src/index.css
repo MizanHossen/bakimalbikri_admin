@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-brand-strong: #0b1e45;
+  --color-bg-brand: #1b479f;
+  --color-bg-brand-subtle: #eef3fc;
+  --color-bg-brand-muted: #d9e4f9;
+  --color-bg-accent: #ffbe1a;
+  --color-bg-page: #ffffff;
+  --color-border-default: #dde1e7;
+  --color-text-primary: #161b24;
+  --color-text-secondary: #4d5563;
+  --color-text-tertiary: #667080;
+}
+
+body {
+  font-family: 'Hind Siliguri', sans-serif;
+}
