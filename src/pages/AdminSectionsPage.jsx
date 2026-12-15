@@ -142,9 +142,135 @@ export function StatisticsPage() {
 }
 
 export function SettingsPage() {
+  const [form, setForm] = useState({
+    serviceFeeEnabled: false,
+    serviceFeePercent: 2,
+    feeBearer: 'buyer',
+    sslcommerzEnabled: true,
+    cashEnabled: true,
+  });
+  const [saving, setSaving] = useState(false);
+  const [savedMsg, setSavedMsg] = useState('');
+
+  useEffect(() => {
+    api
+      .get('/admin/settings')
+      .then((r) => setForm((prev) => ({ ...prev, ...r.data })))
+      .catch(() => {});
+  }, []);
+
+  const handleSave = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    setSavedMsg('');
+    try {
+      await api.put('/admin/settings', form);
+      setSavedMsg('Platform fee & payment settings saved.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold text-[#161B24]">Settings</h1>
+
+      <form onSubmit={handleSave} className="rounded-2xl border border-[#DDE1E7] bg-white p-6 space-y-5">
+        <div className="flex items-center justify-between border-b border-[#DDE1E7] pb-4">
+          <div>
+            <p className="font-semibold text-[#161B24]">Platform Service Fee</p>
+            <p className="text-xs text-[#667080]">
+              Turn service charge ON or OFF anytime (e.g. 2 Tk per 100 Tk)
+            </p>
+          </div>
+          <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold">
+            <input
+              type="checkbox"
+              checked={form.serviceFeeEnabled}
+              onChange={(e) =>
+                setForm({ ...form, serviceFeeEnabled: e.target.checked })
+              }
+              className="h-4 w-4 accent-[#1B479F]"
+            />
+            {form.serviceFeeEnabled ? 'Enabled' : 'Disabled (Free)'}
+          </label>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold text-[#161B24]">
+              Service Fee (%)
+            </label>
+            <input
+              type="number"
+              step="0.5"
+              min="0"
+              max="50"
+              value={form.serviceFeePercent}
+              onChange={(e) =>
+                setForm({ ...form, serviceFeePercent: Number(e.target.value) })
+              }
+              className="h-10 w-full rounded-[10px] border border-[#DDE1E7] px-3 text-sm"
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold text-[#161B24]">
+              Fee Paid By
+            </label>
+            <select
+              value={form.feeBearer}
+              onChange={(e) => setForm({ ...form, feeBearer: e.target.value })}
+              className="h-10 w-full rounded-[10px] border border-[#DDE1E7] bg-white px-3 text-sm"
+            >
+              <option value="buyer">Buyer (Added at checkout)</option>
+              <option value="seller">Seller (Deducted / Wallet due)</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="space-y-2 border-t border-[#DDE1E7] pt-4">
+          <p className="text-sm font-semibold text-[#161B24]">Payment Methods</p>
+          <div className="flex flex-wrap gap-6 text-sm">
+            <label className="inline-flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={form.sslcommerzEnabled}
+                onChange={(e) =>
+                  setForm({ ...form, sslcommerzEnabled: e.target.checked })
+                }
+                className="h-4 w-4 accent-[#1B479F]"
+              />
+              SSLCommerz (bKash / Nagad / Card)
+            </label>
+            <label className="inline-flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={form.cashEnabled}
+                onChange={(e) =>
+                  setForm({ ...form, cashEnabled: e.target.checked })
+                }
+                className="h-4 w-4 accent-[#1B479F]"
+              />
+              Cash on Delivery / Pickup
+            </label>
+          </div>
+        </div>
+
+        {savedMsg && (
+          <p className="rounded-lg bg-[#E9F7EF] px-3 py-2 text-sm text-[#15803D]">
+            {savedMsg}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={saving}
+          className="h-10 rounded-[10px] bg-[#1B479F] px-5 text-sm font-semibold text-white hover:bg-[#153982] disabled:opacity-60"
+        >
+          {saving ? 'Saving...' : 'Save Settings'}
+        </button>
+      </form>
+
       <div className="rounded-2xl border border-[#DDE1E7] bg-white p-6 space-y-3">
         <p className="text-sm font-semibold">API Endpoint</p>
         <p className="rounded-lg bg-[#F6F7F9] px-3 py-2 text-sm text-[#4D5563]">
