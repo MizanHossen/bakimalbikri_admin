@@ -148,6 +148,11 @@ export function SettingsPage() {
     feeBearer: 'buyer',
     sslcommerzEnabled: true,
     cashEnabled: true,
+    personalCommissionPercent: 2,
+    shopCommissionPercent: 5,
+    leadUnlockFeeBdt: 20,
+    featuredListingFeeBdt: 100,
+    shopMonthlyFeeBdt: 500,
   });
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState('');
@@ -225,6 +230,80 @@ export function SettingsPage() {
               <option value="buyer">Buyer (Added at checkout)</option>
               <option value="seller">Seller (Deducted / Wallet due)</option>
             </select>
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold text-[#161B24]">
+              Personal User Commission (%)
+            </label>
+            <input
+              type="number"
+              step="0.5"
+              min="0"
+              max="50"
+              value={form.personalCommissionPercent}
+              onChange={(e) =>
+                setForm({ ...form, personalCommissionPercent: Number(e.target.value) })
+              }
+              className="h-10 w-full rounded-[10px] border border-[#DDE1E7] px-3 text-sm"
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold text-[#161B24]">
+              Shop / Dealer Commission (%)
+            </label>
+            <input
+              type="number"
+              step="0.5"
+              min="0"
+              max="50"
+              value={form.shopCommissionPercent}
+              onChange={(e) =>
+                setForm({ ...form, shopCommissionPercent: Number(e.target.value) })
+              }
+              className="h-10 w-full rounded-[10px] border border-[#DDE1E7] px-3 text-sm"
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold text-[#161B24]">
+              Lead / Phone Unlock Fee (৳)
+            </label>
+            <input
+              type="number"
+              min="0"
+              value={form.leadUnlockFeeBdt}
+              onChange={(e) =>
+                setForm({ ...form, leadUnlockFeeBdt: Number(e.target.value) })
+              }
+              className="h-10 w-full rounded-[10px] border border-[#DDE1E7] px-3 text-sm"
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold text-[#161B24]">
+              Featured / Boost Listing Fee (৳)
+            </label>
+            <input
+              type="number"
+              min="0"
+              value={form.featuredListingFeeBdt}
+              onChange={(e) =>
+                setForm({ ...form, featuredListingFeeBdt: Number(e.target.value) })
+              }
+              className="h-10 w-full rounded-[10px] border border-[#DDE1E7] px-3 text-sm"
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold text-[#161B24]">
+              Shop Monthly Subscription (৳)
+            </label>
+            <input
+              type="number"
+              min="0"
+              value={form.shopMonthlyFeeBdt}
+              onChange={(e) =>
+                setForm({ ...form, shopMonthlyFeeBdt: Number(e.target.value) })
+              }
+              className="h-10 w-full rounded-[10px] border border-[#DDE1E7] px-3 text-sm"
+            />
           </div>
         </div>
 

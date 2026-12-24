@@ -61,6 +61,7 @@ export default function UsersPage() {
           <thead className="border-b border-[#DDE1E7] bg-[#F6F7F9] text-xs font-semibold text-[#667080]">
             <tr>
               <th className="px-4 py-3">User</th>
+              <th className="px-4 py-3">Account Type</th>
               <th className="px-4 py-3">Contact</th>
               <th className="px-4 py-3">Role</th>
               <th className="px-4 py-3">Status</th>
@@ -71,6 +72,22 @@ export default function UsersPage() {
             {filtered.map((u) => (
               <tr key={u.id} className="hover:bg-[#F6F7F9]/60">
                 <td className="px-4 py-3 font-semibold text-[#161B24]">{u.name}</td>
+                <td className="px-4 py-3">
+                  {u.account_type === 'shop' ? (
+                    <div>
+                      <span className="rounded-md bg-[#FFF8E5] px-2 py-0.5 text-xs font-semibold text-[#8A5700]">
+                        Shop
+                      </span>
+                      {u.shop_name && (
+                        <p className="mt-0.5 text-xs text-[#667080]">{u.shop_name}</p>
+                      )}
+                    </div>
+                  ) : (
+                    <span className="rounded-md bg-[#EEF3FC] px-2 py-0.5 text-xs font-medium text-[#1B479F]">
+                      Personal
+                    </span>
+                  )}
+                </td>
                 <td className="px-4 py-3 text-[#4D5563]">{u.phone_or_email}</td>
                 <td className="px-4 py-3">
                   <select
